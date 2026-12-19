@@ -1,0 +1,14 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <title>TiketKu</title>
+  <rect fill="#13213f" height="32" rx="7" width="32" />
+  <path
+    d="M6 9h20a1 1 0 0 1 1 1v3.5a2.5 2.5 0 0 0 0 5V22a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-3.5a2.5 2.5 0 0 0 0-5V10a1 1 0 0 1 1-1Z"
+    fill="#8aa6ff"
+  />
+  <path
+    d="M20 11v10"
+    stroke="#13213f"
+    stroke-dasharray="1.6 1.6"
+    stroke-width="1.4"
+  />
+</svg>

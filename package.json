@@ -1,0 +1,59 @@
+{
+  "name": "tiketku",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "ultracite check",
+    "db:push": "drizzle-kit push --force",
+    "db:reset": "npm run db:push && npm run db:seed",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "db:studio": "drizzle-kit studio",
+    "dev": "vite dev",
+    "fix": "ultracite fix",
+    "setup": "node scripts/setup.mjs",
+    "start": "node --env-file-if-exists=.env node_modules/srvx/bin/srvx.mjs serve --prod --port=3000 --entry dist/server/server.js --static=../client",
+    "test:e2e": "bash e2e/run.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "1.7.31",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "better-auth": "1.7.31",
+    "better-sqlite3": "13.2.0",
+    "clsx": "2.1.1",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.94.0",
+    "pdf-lib": "1.17.1",
+    "qr-scanner": "1.4.2",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "agent-browser": "0.45.1",
+    "drizzle-kit": "0.31.11",
+    "srvx": "1.0.11",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "ultracite": "8.3.2",
+    "vite": "8.4.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

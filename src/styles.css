@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * TiketKu colour system: 60-30-10 rule (Interaction Design Foundation).
+ *   60% paper/surface neutrals, 30% ink navy for structure and text,
+ *   10% trust blue for actions, links, focus and the active state.
+ * Blue is chosen for its association with trust and reliability, which
+ * matters most at the payment step. Semantic colours (success, warning,
+ * danger) are only used for status and always appear with an icon.
+ */
+:root,
+.force-light {
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --ink: #13213f;
+  --ink-soft: #4a5672;
+  --line: #dde2eb;
+  --accent: #2450d6;
+  --accent-hover: #1c41b3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eefc;
+  --success: #15784a;
+  --success-soft: #e3f4ea;
+  --warning: #8f5400;
+  --warning-soft: #fdf1dc;
+  --danger: #be3127;
+  --danger-soft: #fce8e6;
+  --ticket-cut: var(--paper);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0e1830;
+  --surface: #15213d;
+  --surface-2: #1b2948;
+  --ink: #e9edf5;
+  --ink-soft: #a3aeca;
+  --line: #2a3a60;
+  --accent: #8aa6ff;
+  --accent-hover: #a9bfff;
+  --accent-ink: #0e1830;
+  --accent-soft: #1f2f5c;
+  --success: #5fd49a;
+  --success-soft: #133a2c;
+  --warning: #f2b45a;
+  --warning-soft: #3d2c12;
+  --danger: #ff8a80;
+  --danger-soft: #43201f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans:
+    "Satoshi", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --radius-ticket: 14px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings:
+      "ss01",
+      "tnum" 0;
+    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement, falls back to normal wrapping */
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* biome-ignore lint/suspicious/useBaseline: cosmetic, ignored where unsupported */
+  ::selection {
+    background: var(--accent-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The ticket stub: TiketKu's signature element. Two semicircle cut-outs and
+ * a dashed tear line separate the main body from the stub.
+ */
+@utility ticket {
+  --cut-at: 70%;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ticket);
+  -webkit-mask:
+    radial-gradient(circle 11px at var(--cut-at) 0, #0000 98%, #000) top / 100%
+    51% no-repeat,
+    radial-gradient(circle 11px at var(--cut-at) 100%, #0000 98%, #000) bottom /
+    100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 11px at var(--cut-at) 0, #0000 98%, #000) top / 100%
+    51% no-repeat,
+    radial-gradient(circle 11px at var(--cut-at) 100%, #0000 98%, #000) bottom /
+    100% 51% no-repeat;
+}
+
+@utility ticket-tear {
+  border-left: 2px dashed var(--line);
+}

@@ -1,0 +1,9 @@
+.env
+.output
+.tanstack
+.vinxi
+dist
+e2e/screenshots
+node_modules
+data/*
+!data/.gitkeep

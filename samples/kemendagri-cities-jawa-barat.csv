@@ -1,0 +1,16 @@
+code,label,parent_code,description
+3201,Kabupaten Bogor,32,
+3204,Kabupaten Bandung,32,
+3215,Kabupaten Karawang,32,
+3216,Kabupaten Bekasi,32,
+3217,Kabupaten Bandung Barat,32,
+3271,Kota Bogor,32,
+3272,Kota Sukabumi,32,
+3273,Kota Bandung,32,
+3274,Kota Cirebon,32,
+3275,Kota Bekasi,32,
+3276,Kota Depok,32,
+3277,Kota Cimahi,32,
+3278,Kota Tasikmalaya,32,
+3279,Kota Banjar,32,
+9999,Contoh baris salah,99,Row with an unknown province to show validation
